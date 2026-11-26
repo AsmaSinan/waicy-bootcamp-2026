@@ -85,14 +85,45 @@
                 <button onclick="setCustomScore()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl transition text-xs">تعيين</button>
             </div>
 
-            <!-- اختيار المسارات المتعددة -->
+            <!-- اختيار المسارات المتعددة وحالة التسليم -->
             <div class="mb-3 bg-black/20 p-3 rounded-xl border border-gray-700">
-                <label class="block text-xs text-sky-300 mb-2 font-bold text-center">🎯 المسارات المشارك فيها:</label>
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <label class="flex items-center gap-2 cursor-pointer text-gray-200"><input type="checkbox" value="AI Video" class="track-checkbox accent-sky-500 w-4 h-4"> AI Video</label>
-                    <label class="flex items-center gap-2 cursor-pointer text-gray-200"><input type="checkbox" value="AI Art" class="track-checkbox accent-sky-500 w-4 h-4"> AI Art</label>
-                    <label class="flex items-center gap-2 cursor-pointer text-gray-200"><input type="checkbox" value="AI showcase" class="track-checkbox accent-sky-500 w-4 h-4"> AI showcase</label>
-                    <label class="flex items-center gap-2 cursor-pointer text-gray-200"><input type="checkbox" value="LLM" class="track-checkbox accent-sky-500 w-4 h-4"> LLM</label>
+                <label class="block text-xs text-sky-300 mb-2 font-bold text-center">🎯 المسارات وحالة التسليم:</label>
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-center justify-between bg-black/25 px-3 py-1.5 rounded-lg">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-200">
+                            <input type="checkbox" value="AI Video" class="track-checkbox accent-sky-500 w-4 h-4"> AI Video
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-emerald-300">
+                            <input type="checkbox" data-track="AI Video" class="submitted-checkbox accent-emerald-500 w-4 h-4"> تم التسليم
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-black/25 px-3 py-1.5 rounded-lg">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-200">
+                            <input type="checkbox" value="AI Art" class="track-checkbox accent-sky-500 w-4 h-4"> AI Art
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-emerald-300">
+                            <input type="checkbox" data-track="AI Art" class="submitted-checkbox accent-emerald-500 w-4 h-4"> تم التسليم
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-black/25 px-3 py-1.5 rounded-lg">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-200">
+                            <input type="checkbox" value="AI showcase" class="track-checkbox accent-sky-500 w-4 h-4"> AI showcase
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-emerald-300">
+                            <input type="checkbox" data-track="AI showcase" class="submitted-checkbox accent-emerald-500 w-4 h-4"> تم التسليم
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-black/25 px-3 py-1.5 rounded-lg">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-200">
+                            <input type="checkbox" value="LLM" class="track-checkbox accent-sky-500 w-4 h-4"> LLM
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-emerald-300">
+                            <input type="checkbox" data-track="LLM" class="submitted-checkbox accent-emerald-500 w-4 h-4"> تم التسليم
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -158,57 +189,57 @@
         };
 
         const initialStudents = [
-            { id: 1, name: "محمد عمير القحطاني", score: 90, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 2, name: "دانة تركي الحربي", score: 87, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 3, name: "ديم تركي الحربي", score: 94, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 4, name: "محمد وليد صنقر", score: 117, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 5, name: "Saad Abdulaziz Alshafi", score: 91, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 6, name: "Mohamad Mustafa Alshamma", score: 95, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 7, name: "Abdullah Asim Alotaibi", score: 100, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 8, name: "Bandar Asim Alotaibi", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 9, name: "Musaed Bader Alsayyar", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 10, name: "Nasser Bader Alsayyar", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 11, name: "إبراهيم محمد حمدالله علي", score: 70, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 12, name: "حنين محمد حمدالله", score: 101, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 13, name: "عائشة قاسم ال حسين", score: 113, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 14, name: "Hala Ahmad Abdullah Al Shath", score: 100, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 15, name: "حلا مبارك بامنقاء", score: 116, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 16, name: "Adam mohamed mohsen", score: 115, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 17, name: "Yassein Mohammed mohsen", score: 113, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 18, name: "Mohsen Mohammed mohsen", score: 90, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 19, name: "وجن سلطان آل مفرح", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 20, name: "فاطمه احمد الصالح", score: 95, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 21, name: "Ward Shaat", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 22, name: "محمد علي القحطاني", score: 117, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 23, name: "نايف مساعد العبدالكريم", score: 111, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 24, name: "عبدالعزيز مروان زارع", score: 96, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 25, name: "فيصل عمر", score: 94, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 26, name: "يزن خالد الشهري", score: 112, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 27, name: "فهد صالح الملحم", score: 117, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 28, name: "جوري محمد محمد الانصاري", score: 0, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 29, name: "شيخة محمد باوزير", score: 107, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 30, name: "يوسف وجدي", score: 126, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 31, name: "أوس أبو لبدة", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 32, name: "عمر وجدي", score: 123, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 33, name: "جيانا بيلين", score: 129, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 34, name: "كرستين قابرييل", score: 127, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 35, name: "كوثر زكريا علي الحرز", score: 138, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 36, name: "حلا حسن احمد نخيفي", score: 122, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 37, name: "دانه بدر سالم عبدالله", score: 0, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 38, name: "الجود يحي محسن مجرشي", score: 120, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 39, name: "مساعد الزهراني", score: 103, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 40, name: "نايف سعد محمد مبارك المهري", score: 105, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 41, name: "Abdelrahman Hesham Darwish", score: 112, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 42, name: "نواف سعد القاضي", score: 107, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 43, name: "Faris Abdullah Albur", score: 0, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 44, name: "نرجس الحرز", score: 127, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 45, name: "يافا البشير", score: 108, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 46, name: "حلا الهذلي", score: 112, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 47, name: "ديم القاضي", score: 111, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 48, name: "تالا مخدوم", score: 121, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 49, name: "توليب السلامة", score: 100, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 50, name: "الجازي عسيري", score: 114, badge: "", feedback: "", instructor: "", tracks: [], idea: "" },
-            { id: 51, name: "بيسان عسيري", score: 114, badge: "", feedback: "", instructor: "", tracks: [], idea: "" }
+            { id: 1, name: "محمد عمير القحطاني", score: 90, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 2, name: "دانة تركي الحربي", score: 87, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 3, name: "ديم تركي الحربي", score: 94, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 4, name: "محمد وليد صنقر", score: 117, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 5, name: "Saad Abdulaziz Alshafi", score: 91, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 6, name: "Mohamad Mustafa Alshamma", score: 95, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 7, name: "Abdullah Asim Alotaibi", score: 100, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 8, name: "Bandar Asim Alotaibi", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 9, name: "Musaed Bader Alsayyar", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 10, name: "Nasser Bader Alsayyar", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 11, name: "إبراهيم محمد حمدالله علي", score: 70, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 12, name: "حنين محمد حمدالله", score: 101, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 13, name: "عائشة قاسم ال حسين", score: 113, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 14, name: "Hala Ahmad Abdullah Al Shath", score: 100, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 15, name: "حلا مبارك بامنقاء", score: 116, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 16, name: "Adam mohamed mohsen", score: 115, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 17, name: "Yassein Mohammed mohsen", score: 113, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 18, name: "Mohsen Mohammed mohsen", score: 90, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 19, name: "وجن سلطان آل مفرح", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 20, name: "فاطمه احمد الصالح", score: 95, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 21, name: "Ward Shaat", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 22, name: "محمد علي القحطاني", score: 117, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 23, name: "نايف مساعد العبدالكريم", score: 111, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 24, name: "عبدالعزيز مروان زارع", score: 96, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 25, name: "فيصل عمر", score: 94, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 26, name: "يزن خالد الشهري", score: 112, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 27, name: "فهد صالح الملحم", score: 117, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 28, name: "جوري محمد محمد الانصاري", score: 0, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 29, name: "شيخة محمد باوزير", score: 107, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 30, name: "يوسف وجدي", score: 126, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 31, name: "أوس أبو لبدة", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 32, name: "عمر وجدي", score: 123, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 33, name: "جيانا بيلين", score: 129, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 34, name: "كرستين قابرييل", score: 127, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 35, name: "كوثر زكريا علي الحرز", score: 138, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 36, name: "حلا حسن احمد نخيفي", score: 122, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 37, name: "دانه بدر سالم عبدالله", score: 0, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 38, name: "الجود يحي محسن مجرشي", score: 120, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 39, name: "مساعد الزهراني", score: 103, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 40, name: "نايف سعد محمد مبارك المهري", score: 105, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 41, name: "Abdelrahman Hesham Darwish", score: 112, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 42, name: "نواف سعد القاضي", score: 107, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 43, name: "Faris Abdullah Albur", score: 0, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 44, name: "نرجس الحرز", score: 127, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 45, name: "يافا البشير", score: 108, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 46, name: "حلا الهذلي", score: 112, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 47, name: "ديم القاضي", score: 111, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 48, name: "تالا مخدوم", score: 121, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 49, name: "توليب السلامة", score: 100, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 50, name: "الجازي عسيري", score: 114, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" },
+            { id: 51, name: "بيسان عسيري", score: 114, badge: "", feedback: "", instructor: "", tracks: [], submittedTracks: [], idea: "" }
         ];
 
         let students = [];
@@ -258,25 +289,23 @@
 
         function renderStudents() {
             const container = document.getElementById('studentsContainer');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sortType = document.getElementById('sortSelect').value;
+
             container.innerHTML = '';
 
-            const filter = document.getElementById('searchInput').value.toLowerCase();
-            const sortBy = document.getElementById('sortSelect').value;
-
-            let filtered = students.filter(s => 
-                s.name.toLowerCase().includes(filter) || 
-                (s.idea && s.idea.toLowerCase().includes(filter)) ||
-                (s.tracks && s.tracks.some(t => t.toLowerCase().includes(filter)))
+            let filtered = students.filter(s =>
+                s.name.toLowerCase().includes(searchTerm) ||
+                (s.idea && s.idea.toLowerCase().includes(searchTerm)) ||
+                (s.tracks && s.tracks.some(t => t.toLowerCase().includes(searchTerm)))
             );
 
-            if (sortBy === 'highest') {
+            if (sortType === 'highest') {
                 filtered.sort((a, b) => b.score - a.score);
-            } else if (sortBy === 'lowest') {
+            } else if (sortType === 'lowest') {
                 filtered.sort((a, b) => a.score - b.score);
-            } else if (sortBy === 'name') {
+            } else if (sortType === 'name') {
                 filtered.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
-            } else {
-                filtered.sort((a, b) => a.id - b.id);
             }
 
             document.getElementById('totalStudentsCount').innerText = students.length;
@@ -288,9 +317,14 @@
 
                 let tracksHtml = '';
                 if (student.tracks && student.tracks.length > 0) {
+                    const submittedList = student.submittedTracks || [];
                     tracksHtml = `<div class="flex flex-wrap gap-1 mt-1">`;
                     student.tracks.forEach(t => {
-                        tracksHtml += `<span class="text-[10px] bg-sky-900/70 text-sky-200 px-2 py-0.5 rounded-full border border-sky-700/50">${t}</span>`;
+                        const isSubmitted = submittedList.includes(t);
+                        const badgeIcon = isSubmitted
+                            ? `<span class="text-emerald-300 font-bold" title="تم التسليم">✅</span>`
+                            : '';
+                        tracksHtml += `<span class="text-[10px] bg-sky-900/70 text-sky-200 px-2 py-0.5 rounded-full border border-sky-700/50 flex items-center gap-1">${t}${badgeIcon}</span>`;
                     });
                     tracksHtml += `</div>`;
                 }
@@ -341,10 +375,15 @@
             document.getElementById('projectIdeaInput').value = student.idea || '';
             document.getElementById('feedbackType').value = student.feedback || '';
             document.getElementById('feedbackInstructor').value = student.instructor || '';
-            
+
             const checkboxes = document.querySelectorAll('.track-checkbox');
             checkboxes.forEach(cb => {
                 cb.checked = student.tracks && student.tracks.includes(cb.value);
+            });
+
+            const submittedCheckboxes = document.querySelectorAll('.submitted-checkbox');
+            submittedCheckboxes.forEach(cb => {
+                cb.checked = student.submittedTracks && student.submittedTracks.includes(cb.dataset.track);
             });
 
             document.getElementById('editModal').classList.remove('hidden');
@@ -399,6 +438,13 @@
                     selectedTracks.push(cb.value);
                 });
                 student.tracks = selectedTracks;
+
+                const selectedSubmitted = [];
+                document.querySelectorAll('.submitted-checkbox:checked').forEach(cb => {
+                    selectedSubmitted.push(cb.dataset.track);
+                });
+                student.submittedTracks = selectedSubmitted;
+
                 student.idea = document.getElementById('projectIdeaInput').value.trim();
                 student.feedback = document.getElementById('feedbackType').value;
                 student.instructor = document.getElementById('feedbackInstructor').value;
